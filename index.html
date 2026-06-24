@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegance Rentals</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:linear-gradient(135deg,#f8f5f1,#efe8df);
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+}
+
+.form-card{
+    background:white;
+    padding:40px;
+    border-radius:24px;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.header h1{
+    font-family:'Playfair Display',serif;
+    font-size:2.5rem;
+    color:#3d2c1e;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#777;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#333;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+input[type="text"],
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:15px;
+    transition:.3s;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#b38b59;
+    box-shadow:0 0 0 4px rgba(179,139,89,.15);
+}
+
+textarea{
+    resize:vertical;
+}
+
+/* --- Styled Size Fieldset --- */
+.size-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+}
+
+.size-fieldset legend {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.checkbox-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #fcfbfa;
+    border: 1px solid #e6e1da;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #555;
+    transition: all 0.2s ease;
+    user-select: none;
+    margin-bottom: 0; /* Override default label margin */
+    flex: 1;
+    min-width: 80px;
+}
+
+.checkbox-label input[type="checkbox"] {
+    accent-color: #8b5e3c;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Highlight style when hovered or checked */
+.checkbox-label:hover {
+    border-color: #b38b59;
+    background: #faf7f2;
+}
+
+.checkbox-label:has(input:checked) {
+    border-color: #8b5e3c;
+    background: #f5ede3;
+    color: #3d2c1e;
+    font-weight: 600;
+}
+
+.date-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:#8b5e3c;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#6f472a;
+    transform:translateY(-2px);
+}
+
+.success{
+    text-align:center;
+    color:green;
+    margin-top:15px;
+}
+
+@media(max-width:600px){
+    .date-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-card{
+        padding:25px;
+    }
+
+    .header h1{
+        font-size:2rem;
+    }
+    
+    .checkbox-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="form-card">
+
+        <div class="header">
+            <h1>Elegance Rentals</h1>
+            <p>Rent beautiful dresses, gowns, suits, and more for any occasion.</p>
+        </div>
+
+        <form id="googleForm">
+
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Clothing Type</label>
+                <select name="clothingType" required>
+                    <option value="">Select Item</option>
+                    <option>Dress</option>
+                    <option>Gown</option>
+                    <option>Suit</option>
+                    <option>Shirt</option>
+                    <option>Barong</option>
+                    <option>Others</option>
+                </select>
+            </div>
+
+            <fieldset class="size-fieldset">
+                <legend>Sizes (Select all that apply)</legend>
+                <div class="checkbox-grid">
+                    <label class="checkbox-label"><input type="checkbox" name="size" value="XS"> XS</label>
+                    <label class="checkbox-label"><input type="checkbox" name="size" value="S"> S</label>
+                    <label class="checkbox-label"><input type="checkbox" name="size" value="M"> M</label>
+                    <label class="checkbox-label"><input type="checkbox" name="size" value="L"> L</label>
+                    <label class="checkbox-label"><input type="checkbox" name="size" value="XL"> XL</label>
+                    <label class="checkbox-label"><input type="checkbox" name="size" value="XXL"> XXL</label>
+                </div>
+            </fieldset>
+
+            <div class="form-group">
+                <label>Special Requests</label>
+                <textarea
+                    name="comments"
+                    rows="4"
+                    placeholder="Color preference, event type, alterations, etc."
+                ></textarea>
+            </div>
+
+            <button type="submit">
+                Reserve Outfit
+            </button>
+
+        </form>
+
+        <div id="message" class="success"></div>
+
+    </div>
+</div>
+
+<script>
+const scriptURL =
+'https://script.google.com/macros/s/AKfycbxrCPWnMEd5pZ_CRfjJmxNeUg0VqOtGsTYjcXqaS8Ft8YrF8EwAML2lMXwRXUWoYdrGtg/exec';
+
+const form = document.getElementById('googleForm');
+const message = document.getElementById('message');
+
+form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    fetch(scriptURL,{
+        method:'POST',
+        body:new FormData(form)
+    })
+    .then(() => {
+        message.innerHTML =
+        "✓ Reservation submitted successfully!";
+        form.reset();
+    })
+    .catch(error => {
+        alert('Error: ' + error.message);
+    });
+});
+</script>
+
+</body>
+</html>
